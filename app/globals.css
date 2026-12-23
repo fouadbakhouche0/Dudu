@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #0a0907;
+  --color-coal: #12100c;
+  --color-panel: #19150f;
+  --color-line: #2e2719;
+  --color-gold: #d4af5a;
+  --color-gold-soft: #ebd493;
+  --color-gold-deep: #a8832f;
+  --color-ivory: #f6efe1;
+  --color-mute: #bdb19b;
+  --color-danger: #ff8a7a;
+  --color-success: #8fd9a8;
+
+  --font-display: var(--font-latin-display), var(--font-arabic-display), Georgia, serif;
+  --font-sans: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: var(--font-script), cursive;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-soft);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .section {
+    @apply py-20 md:py-28;
+  }
+  .eyebrow {
+    @apply text-sm font-medium uppercase tracking-[0.25em] text-gold;
+  }
+  .h2 {
+    @apply text-3xl font-bold text-ivory sm:text-4xl md:text-5xl;
+  }
+  .lead {
+    @apply text-base text-mute sm:text-lg;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 text-base font-bold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-gold {
+    @apply bg-gradient-to-b from-gold-soft to-gold text-ink shadow-[0_8px_30px_-10px_rgba(212,175,90,0.7)] hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply border border-gold/60 text-gold-soft hover:bg-gold/10;
+  }
+  .card {
+    @apply rounded-3xl border border-gold/20 bg-panel/80;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-gold-soft;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-coal px-4 py-3 text-base text-ivory placeholder:text-mute/60 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40;
+  }
+  .field-error {
+    @apply mt-1.5 text-sm text-danger;
+  }
+  .gold-text {
+    background: linear-gradient(120deg, #f3dfa4 0%, #d4af5a 45%, #a8832f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Arabic letters must stay joined: no tracking */
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .tracking-wide-ltr {
+  letter-spacing: 0;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.8s ease both;
+}
+.fade-up-2 {
+  animation: fade-up 0.8s 0.15s ease both;
+}
+.fade-up-3 {
+  animation: fade-up 0.8s 0.3s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
